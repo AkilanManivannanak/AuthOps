@@ -26,7 +26,41 @@
 
 ## Conversation with the clinic
 
-*To be filled in from the conversation notes: who (role only), what they said in their own words, and what they asked for.*
+**Who:** a physician at a therapy clinic (named only with his permission, which has not yet been asked). Akila showed
+him the app in conversation in November 2026.
+
+| Asked | What he said |
+|---|---|
+| Was it useful? | "Really useful; very helpful to organize." |
+| Anything wrong? | Nothing wrong. |
+| Anything confusing? | Nothing confusing. |
+| What would you change? | Nothing named. |
+
+**What this does and does not tell us.** It is one person's reaction in one conversation, and it is positive. It
+does not say which screen he found useful or whether his staff would use it daily. Two follow-ups are open: which
+part he looked at, and "If your staff used this every day, what's the first thing that would annoy them?" Until
+those answers come back, nothing in the app was changed because of this conversation.
+
+## Walkthroughs before the testers (November 26)
+
+Three walkthroughs on a local copy of the app, one per role, recorded on video (recordings kept outside the
+repository). These are run by the builder, not by users, so they check that the journeys work; they are not
+evidence that anyone wants them.
+
+| Role | What was done | Answers rated | Found |
+|---|---|---|---|
+| Patient | Read the sample payor letter: partly approved, 14 of 28 visits, appeal by Jan 23, 2027. The letter appeared under My care. | Letter: right | Nothing |
+| Clinic | Split a request that was over the payor's limit, fixed the plan dates, sent it; the patient moved to "waiting on a payor". | Plan: not quite. Letter: right | Diagnosis code shown as "M54." |
+| Operations | Reviewed 5 documents (100% agreement with the answer key); usage and quality pages showed the visit and the ratings. | Plan: not quite. Letter: right | Same code problem |
+
+**The one finding, and its fix.** OCR read the plan's code as "M54. 30" (a space after the dot), and the reader kept
+only "M54.". `_join_codes` in `authops/assist/reader.py` now joins a split code before it is read (commit
+b879c96). Checked again on the three sample plans: they now show M54.30; F84.0 and F84.5; and M25.561.
+
+## Testers
+
+Mamata, Francis and Lilly have the steps for the live app. Their own screenshots and ratings will be added here when
+they send them; none are reported until then.
 
 ## What changed in the code
 
