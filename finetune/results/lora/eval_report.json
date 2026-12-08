@@ -1,0 +1,410 @@
+{
+  "overall": {
+    "n": 660,
+    "accuracy": 0.9409,
+    "precision": 0.9423,
+    "coverage": 0.9985,
+    "silent_error": 0.0576,
+    "unsupported": 38
+  },
+  "fields": {
+    "approved_units": {
+      "n": 30,
+      "accuracy": 0.9333,
+      "precision": 0.9333,
+      "coverage": 1.0,
+      "silent_error": 0.0667,
+      "unsupported": 2
+    },
+    "auth_number": {
+      "n": 30,
+      "accuracy": 0.7667,
+      "precision": 0.7667,
+      "coverage": 1.0,
+      "silent_error": 0.2333,
+      "unsupported": 7
+    },
+    "cpt_codes": {
+      "n": 60,
+      "accuracy": 0.9667,
+      "precision": 0.9667,
+      "coverage": 1.0,
+      "silent_error": 0.0333,
+      "unsupported": 2
+    },
+    "decision": {
+      "n": 30,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "coverage": 1.0,
+      "silent_error": 0.0,
+      "unsupported": 0
+    },
+    "denial_reason": {
+      "n": 30,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "coverage": 1.0,
+      "silent_error": 0.0,
+      "unsupported": 0
+    },
+    "end_date": {
+      "n": 30,
+      "accuracy": 0.9,
+      "precision": 0.9,
+      "coverage": 1.0,
+      "silent_error": 0.1,
+      "unsupported": 3
+    },
+    "icd10_codes": {
+      "n": 30,
+      "accuracy": 0.8333,
+      "precision": 0.8621,
+      "coverage": 0.9667,
+      "silent_error": 0.1333,
+      "unsupported": 4
+    },
+    "member_id": {
+      "n": 60,
+      "accuracy": 0.9167,
+      "precision": 0.9167,
+      "coverage": 1.0,
+      "silent_error": 0.0833,
+      "unsupported": 5
+    },
+    "patient_dob": {
+      "n": 60,
+      "accuracy": 0.95,
+      "precision": 0.95,
+      "coverage": 1.0,
+      "silent_error": 0.05,
+      "unsupported": 3
+    },
+    "patient_name": {
+      "n": 60,
+      "accuracy": 0.95,
+      "precision": 0.95,
+      "coverage": 1.0,
+      "silent_error": 0.05,
+      "unsupported": 3
+    },
+    "plan_end": {
+      "n": 30,
+      "accuracy": 0.9667,
+      "precision": 0.9667,
+      "coverage": 1.0,
+      "silent_error": 0.0333,
+      "unsupported": 1
+    },
+    "plan_start": {
+      "n": 30,
+      "accuracy": 0.9333,
+      "precision": 0.9333,
+      "coverage": 1.0,
+      "silent_error": 0.0667,
+      "unsupported": 2
+    },
+    "provider_npi": {
+      "n": 60,
+      "accuracy": 0.95,
+      "precision": 0.95,
+      "coverage": 1.0,
+      "silent_error": 0.05,
+      "unsupported": 3
+    },
+    "requested_units": {
+      "n": 30,
+      "accuracy": 0.9667,
+      "precision": 0.9667,
+      "coverage": 1.0,
+      "silent_error": 0.0333,
+      "unsupported": 1
+    },
+    "signature_date": {
+      "n": 30,
+      "accuracy": 0.9667,
+      "precision": 0.9667,
+      "coverage": 1.0,
+      "silent_error": 0.0333,
+      "unsupported": 1
+    },
+    "signature_present": {
+      "n": 30,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "coverage": 1.0,
+      "silent_error": 0.0,
+      "unsupported": 0
+    },
+    "start_date": {
+      "n": 30,
+      "accuracy": 0.9667,
+      "precision": 0.9667,
+      "coverage": 1.0,
+      "silent_error": 0.0333,
+      "unsupported": 1
+    }
+  },
+  "missing_predictions": [],
+  "unexpected_predictions": [],
+  "silent_errors": [
+    {
+      "id": "golden-PA-0001_denial_letter",
+      "field": "auth_number",
+      "expected": "LA0EDCNRB7",
+      "got": "LAQEDCNRB7"
+    },
+    {
+      "id": "golden-PA-0003_treatment_plan",
+      "field": "member_id",
+      "expected": "HBL71527719",
+      "got": "HBL715277i9"
+    },
+    {
+      "id": "golden-PA-0003_treatment_plan",
+      "field": "provider_npi",
+      "expected": "1848007526",
+      "got": "1314052314"
+    },
+    {
+      "id": "golden-PA-0003_approval_letter",
+      "field": "patient_name",
+      "expected": "Zara Castillo",
+      "got": "Zara Castille"
+    },
+    {
+      "id": "golden-PA-0003_approval_letter",
+      "field": "end_date",
+      "expected": "2027-04-01",
+      "got": "2027-01-01"
+    },
+    {
+      "id": "golden-PA-0006_approval_letter",
+      "field": "end_date",
+      "expected": "2027-04-01",
+      "got": "2027-01-01"
+    },
+    {
+      "id": "golden-PA-0009_treatment_plan",
+      "field": "plan_start",
+      "expected": "2026-12-04",
+      "got": "2026-04-04"
+    },
+    {
+      "id": "golden-PA-0009_treatment_plan",
+      "field": "plan_end",
+      "expected": "2027-06-02",
+      "got": "2027-02-02"
+    },
+    {
+      "id": "golden-PA-0009_approval_letter",
+      "field": "auth_number",
+      "expected": "GZOWZXA5FN",
+      "got": "GZOWZXASFN"
+    },
+    {
+      "id": "golden-PA-0009_approval_letter",
+      "field": "patient_dob",
+      "expected": "1961-05-13",
+      "got": "1962-05-13"
+    },
+    {
+      "id": "golden-PA-0009_approval_letter",
+      "field": "member_id",
+      "expected": "SFB99881093",
+      "got": "F888881093"
+    },
+    {
+      "id": "golden-PA-0009_approval_letter",
+      "field": "approved_units",
+      "expected": 8,
+      "got": 4
+    },
+    {
+      "id": "golden-PA-0009_approval_letter",
+      "field": "end_date",
+      "expected": "2027-06-02",
+      "got": "2027-02-02"
+    },
+    {
+      "id": "golden-PA-0010_approval_letter",
+      "field": "auth_number",
+      "expected": "2RXV52314G",
+      "got": "RXV52314G"
+    },
+    {
+      "id": "golden-PA-0011_denial_letter",
+      "field": "auth_number",
+      "expected": "Z9LDEK42C3",
+      "got": "ZOLDEK42C3"
+    },
+    {
+      "id": "golden-PA-0012_treatment_plan",
+      "field": "icd10_codes",
+      "expected": [
+        "F84.5",
+        "F88"
+      ],
+      "got": [
+        "F84-S",
+        "F88"
+      ]
+    },
+    {
+      "id": "golden-PA-0012_approval_letter",
+      "field": "auth_number",
+      "expected": "R43313848",
+      "got": "R43323848"
+    },
+    {
+      "id": "golden-PA-0012_approval_letter",
+      "field": "patient_dob",
+      "expected": "2015-07-23",
+      "got": "2015-03-23"
+    },
+    {
+      "id": "golden-PA-0015_treatment_plan",
+      "field": "member_id",
+      "expected": "KCM43804074",
+      "got": "Kcia3804074"
+    },
+    {
+      "id": "golden-PA-0015_treatment_plan",
+      "field": "icd10_codes",
+      "expected": [
+        "F88",
+        "F84.5"
+      ],
+      "got": [
+        "F84.5"
+      ]
+    },
+    {
+      "id": "golden-PA-0015_denial_letter",
+      "field": "patient_name",
+      "expected": "Felix Moreau",
+      "got": "Dana Whitfield"
+    },
+    {
+      "id": "golden-PA-0018_treatment_plan",
+      "field": "member_id",
+      "expected": "HBL82592966",
+      "got": "HBL62592966"
+    },
+    {
+      "id": "golden-PA-0018_treatment_plan",
+      "field": "icd10_codes",
+      "expected": [
+        "F41.1"
+      ],
+      "got": [
+        "F42.1"
+      ]
+    },
+    {
+      "id": "golden-PA-0018_approval_letter",
+      "field": "start_date",
+      "expected": "2026-12-05",
+      "got": "2026-13-05"
+    },
+    {
+      "id": "golden-PA-0020_treatment_plan",
+      "field": "signature_date",
+      "expected": "2026-11-08",
+      "got": "2026-11-05"
+    },
+    {
+      "id": "golden-PA-0021_treatment_plan",
+      "field": "plan_start",
+      "expected": "2026-12-04",
+      "got": "2026-12-09"
+    },
+    {
+      "id": "golden-PA-0021_treatment_plan",
+      "field": "provider_npi",
+      "expected": "1106798865",
+      "got": "1111111111"
+    },
+    {
+      "id": "golden-PA-0021_approval_letter",
+      "field": "patient_dob",
+      "expected": "1962-08-15",
+      "got": "1962-08-25"
+    },
+    {
+      "id": "golden-PA-0023_approval_letter",
+      "field": "cpt_codes",
+      "expected": [
+        "97530",
+        "97140"
+      ],
+      "got": [
+        "905",
+        "97530",
+        "97140"
+      ]
+    },
+    {
+      "id": "golden-PA-0024_treatment_plan",
+      "field": "icd10_codes",
+      "expected": [
+        "F84.5"
+      ],
+      "got": [
+        "S84.5"
+      ]
+    },
+    {
+      "id": "golden-PA-0024_treatment_plan",
+      "field": "requested_units",
+      "expected": 89,
+      "got": 99
+    },
+    {
+      "id": "golden-PA-0024_approval_letter",
+      "field": "auth_number",
+      "expected": "I18JNMM918",
+      "got": "T183NMM918"
+    },
+    {
+      "id": "golden-PA-0024_approval_letter",
+      "field": "approved_units",
+      "expected": 89,
+      "got": 183
+    },
+    {
+      "id": "golden-PA-0027_denial_letter",
+      "field": "auth_number",
+      "expected": "2A74VNPU65",
+      "got": "S88888888"
+    },
+    {
+      "id": "golden-PA-0027_denial_letter",
+      "field": "patient_name",
+      "expected": "Ava Brennan",
+      "got": "Aya Brennan"
+    },
+    {
+      "id": "golden-PA-0027_denial_letter",
+      "field": "member_id",
+      "expected": "SFB88988583",
+      "got": "SFB898888583"
+    },
+    {
+      "id": "golden-PA-0027_denial_letter",
+      "field": "cpt_codes",
+      "expected": [
+        "97110"
+      ],
+      "got": [
+        "175934827J"
+      ]
+    },
+    {
+      "id": "golden-PA-0027_denial_letter",
+      "field": "provider_npi",
+      "expected": "1759348273",
+      "got": "175934827J"
+    }
+  ]
+}

@@ -6,3 +6,10 @@ __pycache__/
 .pytest_cache/
 .streamlit/secrets.toml
 tests_ui/runs/
+
+# LoRA experiment
+finetune/.venv/
+finetune/ocr_cache/
+finetune/ocr_cache_v2/
+finetune/build.log
+finetune/adapters/0*_adapters.safetensors

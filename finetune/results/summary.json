@@ -1,0 +1,52 @@
+{
+  "base": {
+    "overall": {
+      "n": 660,
+      "accuracy": 0.8242,
+      "precision": 0.9112,
+      "coverage": 0.9045,
+      "silent_error": 0.0803,
+      "unsupported": 53
+    },
+    "by_condition": {
+      "clean": 0.8591,
+      "scan": 0.8682,
+      "fax": 0.7455
+    },
+    "stats": {
+      "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+      "adapter": null,
+      "split": "test",
+      "n_docs": 60,
+      "valid_json_rate": 1.0,
+      "latency_s_mean": 2.392,
+      "latency_s_p95": 2.818,
+      "generation_tokens_per_s": 86.4
+    }
+  },
+  "lora": {
+    "overall": {
+      "n": 660,
+      "accuracy": 0.9409,
+      "precision": 0.9423,
+      "coverage": 0.9985,
+      "silent_error": 0.0576,
+      "unsupported": 38
+    },
+    "by_condition": {
+      "clean": 0.9909,
+      "scan": 0.9864,
+      "fax": 0.8455
+    },
+    "stats": {
+      "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+      "adapter": "finetune/adapters",
+      "split": "test",
+      "n_docs": 60,
+      "valid_json_rate": 1.0,
+      "latency_s_mean": 2.154,
+      "latency_s_p95": 2.618,
+      "generation_tokens_per_s": 84.8
+    }
+  }
+}

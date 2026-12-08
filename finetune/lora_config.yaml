@@ -1,0 +1,22 @@
+# QLoRA on a 4-bit Qwen2.5-1.5B-Instruct, tuned on 144 OCR'd prior-auth documents.
+model: "mlx-community/Qwen2.5-1.5B-Instruct-4bit"
+train: true
+fine_tune_type: lora
+data: "finetune/data"
+adapter_path: "finetune/adapters"
+mask_prompt: true          # loss only on the JSON answer, not the OCR prompt
+num_layers: 16
+batch_size: 2
+iters: 400
+learning_rate: 1.0e-4
+max_seq_length: 2048
+grad_checkpoint: true
+steps_per_report: 20
+steps_per_eval: 100
+val_batches: 8
+save_every: 100
+seed: 7
+lora_parameters:
+  rank: 8
+  scale: 20.0
+  dropout: 0.05
