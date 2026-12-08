@@ -1,0 +1,33 @@
+name: authops-eval self-test
+on: [push, pull_request]
+jobs:
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Good predictions pass every gate
+        id: good
+        uses: ./
+        with:
+          gold: evalgate/examples/gold.jsonl
+          predictions: evalgate/examples/predictions_good.jsonl
+          min-accuracy: "1.0"
+          max-unsupported: "0"
+          report: good.json
+      - name: Regressed predictions must fail
+        id: bad
+        continue-on-error: true
+        uses: ./
+        with:
+          gold: evalgate/examples/gold.jsonl
+          predictions: evalgate/examples/predictions_regressed.jsonl
+          min-accuracy: "0.95"
+          max-unsupported: "0"
+          baseline: good.json
+          max-drop: "0.01"
+          report: bad.json
+      - name: Check the gate caught the regression
+        run: |
+          test "${{ steps.good.outputs.passed }}" = "true"
+          test "${{ steps.bad.outcome }}" = "failure"
+          echo "good accuracy ${{ steps.good.outputs.accuracy }}, regressed run failed as expected"

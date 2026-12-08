@@ -1,0 +1,67 @@
+name: authops-eval
+description: >-
+  Evaluation gate for LLM extraction and agent outputs. Scores predictions against a
+  labelled gold set (accuracy, precision, coverage, silent error) and fails the job
+  when quality drops below your thresholds or regresses against a baseline.
+author: Akilan Manivannan
+branding:
+  icon: check-circle
+  color: blue
+inputs:
+  gold:
+    description: Path to the labelled JSONL file.
+    required: true
+  predictions:
+    description: Path to the model output JSONL file.
+    required: true
+  min-accuracy:
+    description: Fail if overall accuracy is below this (0 to 1).
+    default: "0"
+  max-silent-error:
+    description: Fail if the share of wrong values presented as fact is above this (0 to 1).
+    default: "1"
+  max-unsupported:
+    description: Fail if the count of wrong values presented as fact is above this. Empty means no limit.
+    default: ""
+  baseline:
+    description: Report JSON from a previous run. Fails if accuracy drops more than max-drop below it.
+    default: ""
+  max-drop:
+    description: Allowed accuracy drop versus the baseline (0 to 1).
+    default: "0"
+  report:
+    description: Where to write the JSON report.
+    default: authops-eval-report.json
+outputs:
+  accuracy:
+    description: Overall accuracy (0 to 1).
+    value: ${{ steps.eval.outputs.accuracy }}
+  silent-error:
+    description: Share of fields answered with a wrong value.
+    value: ${{ steps.eval.outputs.silent-error }}
+  unsupported:
+    description: Count of wrong values presented as fact.
+    value: ${{ steps.eval.outputs.unsupported }}
+  passed:
+    description: "true when every gate passed."
+    value: ${{ steps.eval.outputs.passed }}
+runs:
+  using: composite
+  steps:
+    - id: eval
+      shell: bash
+      env:
+        GOLD: ${{ inputs.gold }}
+        PREDS: ${{ inputs.predictions }}
+        MIN_ACC: ${{ inputs.min-accuracy }}
+        MAX_SILENT: ${{ inputs.max-silent-error }}
+        MAX_UNSUP: ${{ inputs.max-unsupported }}
+        BASELINE: ${{ inputs.baseline }}
+        MAX_DROP: ${{ inputs.max-drop }}
+        REPORT: ${{ inputs.report }}
+      run: |
+        args=(--gold "$GOLD" --predictions "$PREDS" --min-accuracy "$MIN_ACC" \
+              --max-silent-error "$MAX_SILENT" --max-drop "$MAX_DROP" --report "$REPORT")
+        [ -n "$MAX_UNSUP" ] && args+=(--max-unsupported "$MAX_UNSUP")
+        [ -n "$BASELINE" ] && args+=(--baseline "$BASELINE")
+        python3 "$GITHUB_ACTION_PATH/evalgate/authops_eval.py" "${args[@]}"

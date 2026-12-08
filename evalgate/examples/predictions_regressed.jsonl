@@ -1,0 +1,4 @@
+{"id": "plan-001", "fields": {"member_id": "W100234567", "patient_dob": "1984-03-12", "icd10_codes": ["M54.5"], "cpt_codes": ["97110"], "requested_units": 12, "signature_present": true}}
+{"id": "plan-002", "fields": {"member_id": "H2219907", "patient_dob": null, "icd10_codes": ["S83.511A"], "cpt_codes": ["97162", "97110"], "requested_units": 18, "signature_present": true}}
+{"id": "letter-003", "fields": {"auth_number": "PA-55120", "decision": "approved", "approved_units": 10, "start_date": "2026-12-01", "end_date": "2027-01-29"}}
+{"id": "letter-004", "fields": {"auth_number": "PA-55188", "decision": "approved", "approved_units": 6, "start_date": "2026-12-03", "end_date": "2027-02-01"}}

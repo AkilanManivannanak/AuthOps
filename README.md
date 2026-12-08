@@ -94,13 +94,28 @@ streamlit run streamlit_app.py     # the app
 python -m authops.analytics.reports            # the usage and AI-quality reports, from authops/analytics/queries/*.sql
 ```
 
+## Reusable evaluation gate: authops-eval
+
+The evaluation that gates AuthOps is packaged as a GitHub Action and command-line tool that any repo can use. It scores model predictions against a labelled gold set (accuracy, precision, coverage, silent error) and fails the job when quality drops or regresses against the last run:
+
+```yaml
+- uses: AkilanManivannanak/AuthOps@v1
+  with:
+    gold: eval/gold.jsonl
+    predictions: eval/predictions.jsonl
+    min-accuracy: "0.95"
+    max-unsupported: "0"
+```
+
+No dependencies, an exit code for CI, and a per-field report on the run's summary page. Details: [evalgate/README.md](evalgate/README.md).
+
 ## Testing
 
 Tested at three levels, from code up to the full user journey:
 
 | Level | What is checked | Result |
 |---|---|---|
-| Code | `ruff` lint and `pytest`: extraction, payor rules, approval model, workspace actions, document reader, sessions and accounts, agent guard rails, X12 278 against a hand-written outside file, FHIR R4 schema, SQL reports, portal agents in a real browser | 155 / 155 pass |
+| Code | `ruff` lint and `pytest`: extraction, payor rules, approval model, workspace actions, document reader, sessions and accounts, agent guard rails, X12 278 against a hand-written outside file, FHIR R4 schema, SQL reports, portal agents in a real browser | 161 / 161 pass |
 | Pages | Every page and every tool on it, for each role (patient, clinic, operations): loads without errors, plain professional wording, load time | 35 / 35 views clean, slowest 4.1 s |
 | Journeys | Recorded browser runs of real use, with each check shown on screen as it runs | 96 / 96 checks pass |
 
