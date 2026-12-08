@@ -7,7 +7,10 @@ ground-truth field JSON from the manifests.
 
 Usage: python3 finetune/build_dataset.py   (run from the repo root)
 """
-import json, os, random, sys
+import json
+import os
+import random
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 

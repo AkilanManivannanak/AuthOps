@@ -1,6 +1,6 @@
 """Score base vs LoRA predictions with authops-eval and write finetune/RESULTS.md."""
-import json, sys
-from collections import defaultdict
+import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -9,7 +9,7 @@ from authops_eval import evaluate, load_jsonl  # noqa: E402
 
 FT = ROOT / "finetune"
 gold = load_jsonl(FT / "data" / "test_gold.jsonl")
-cond = {json.loads(l)["id"]: json.loads(l)["condition"] for l in open(FT / "data" / "test_meta.jsonl")}
+cond = {json.loads(line)["id"]: json.loads(line)["condition"] for line in open(FT / "data" / "test_meta.jsonl")}
 runs = {name: FT / "results" / name for name in ("base", "lora") if (FT / "results" / name / "predictions.jsonl").exists()}
 
 summary, lines = {}, ["# LoRA fine-tuning results (held-out golden set)", ""]

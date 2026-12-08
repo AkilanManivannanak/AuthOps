@@ -5,7 +5,11 @@ Usage:
   python finetune/predict.py --model M --split test --out finetune/results/base
   python finetune/predict.py --model M --adapter finetune/adapters --split test --out finetune/results/lora
 """
-import argparse, json, re, statistics, time
+import argparse
+import json
+import re
+import statistics
+import time
 from pathlib import Path
 
 from mlx_lm import load, stream_generate
@@ -36,8 +40,8 @@ def main() -> None:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     model, tok = load(args.model, adapter_path=args.adapter)
-    rows = [json.loads(l) for l in open(DATA / f"{args.split}.jsonl")]
-    meta = [json.loads(l) for l in open(DATA / f"{args.split}_meta.jsonl")]
+    rows = [json.loads(line) for line in open(DATA / f"{args.split}.jsonl")]
+    meta = [json.loads(line) for line in open(DATA / f"{args.split}_meta.jsonl")]
 
     lat, gen_tps, valid = [], [], 0
     with open(out / "predictions.jsonl", "w") as f, open(out / "raw.jsonl", "w") as raw:
